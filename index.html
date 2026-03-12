@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NovaNest Realty — Luxury Living in Abuja</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════════════
+   DESIGN TOKENS
+══════════════════════════════════════════ */
+:root {
+  --green:       #1B3A2D;
+  --green-mid:   #244D3C;
+  --green-light: #2E6B52;
+  --green-pale:  #EBF5EF;
+  --green-soft:  #D4EADb;
+  --white:       #FAFFF8;
+  --off-white:   #F2FAF4;
+  --text:        #0F1F18;
+  --muted:       #6B8A78;
+  --border:      rgba(27,58,45,0.12);
+  --accent:      #3A8F5F;
+  --accent2:     #5CB87A;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--white);
+  color:var(--text);
+  font-family:'Outfit',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+}
+
+/* Subtle dot pattern bg */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:radial-gradient(circle,rgba(27,58,45,0.06) 1px,transparent 1px);
+  background-size:28px 28px;
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ══════════════════════════════════════════
+   NAV
+══════════════════════════════════════════ */
+nav{
+  position:fixed;top:0;width:100%;z-index:200;
+  padding:0 56px;
+  display:flex;align-items:center;justify-content:space-between;
+  height:72px;
+  background:rgba(250,255,248,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  transition:box-shadow 0.3s;
+}
+nav.scrolled{box-shadow:0 4px 32px rgba(27,58,45,0.08)}
+
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:20px;letter-spacing:0.04em;
+  color:var(--green);
+  display:flex;align-items:center;gap:10px;
+}
+.logo-mark{
+  width:32px;height:32px;background:var(--green);
+  display:flex;align-items:center;justify-content:center;
+  border-radius:2px;
+}
+.logo-mark svg{width:18px;height:18px}
+.logo span{color:var(--accent);font-style:italic}
+
+.nav-links{display:flex;align-items:center;gap:36px}
+.nav-links a{
+  font-size:13px;font-weight:400;letter-spacing:0.06em;
+  color:var(--muted);text-decoration:none;
+  text-transform:uppercase;transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--green)}
+.nav-cta{
+  background:var(--green);color:var(--white)!important;
+  padding:10px 24px!important;border-radius:2px;
+  transition:background 0.2s!important;
+}
+.nav-cta:hover{background:var(--green-light)!important;color:var(--white)!important}
+
+/* ══════════════════════════════════════════
+   HERO
+══════════════════════════════════════════ */
+.hero{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  position:relative;
+  padding-top:72px;
+}
+
+/* Left panel — white */
+.hero-left{
+  background:var(--white);
+  padding:80px 56px 80px;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;z-index:2;
+}
+
+.hero-tag{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;font-weight:500;letter-spacing:0.22em;
+  text-transform:uppercase;color:var(--accent);
+  margin-bottom:32px;
+  animation:fadeUp 0.7s ease both;
+}
+.hero-tag::before{
+  content:'';width:28px;height:2px;
+  background:var(--accent);border-radius:1px;
+}
+
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(44px,5.5vw,76px);
+  font-weight:700;
+  line-height:1.0;
+  letter-spacing:-0.02em;
+  color:var(--green);
+  margin-bottom:10px;
+  animation:fadeUp 0.7s 0.08s ease both;
+}
+h1 em{
+  font-style:italic;
+  color:var(--accent);
+  display:block;
+}
+
+.hero-desc{
+  font-size:15px;color:var(--muted);
+  line-height:1.75;max-width:400px;
+  margin:24px 0 48px;
+  animation:fadeUp 0.7s 0.16s ease both;
+}
+
+.hero-stats{
+  display:flex;gap:40px;margin-bottom:52px;
+  animation:fadeUp 0.7s 0.22s ease both;
+}
+.stat-val{
+  font-family:'Playfair Display',serif;
+  font-size:36px;font-weight:600;
+  color:var(--green);line-height:1;
+}
+.stat-val sup{font-size:18px;vertical-align:super}
+.stat-lbl{
+  font-size:11px;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--muted);
+  margin-top:5px;
+}
+
+/* CTA row */
+.hero-ctas{
+  display:flex;gap:14px;flex-wrap:wrap;
+  animation:fadeUp 0.7s 0.28s ease both;
+}
+.btn-primary{
+  background:var(--green);color:var(--white);
+  padding:14px 32px;border-radius:2px;
+  font-family:'Outfit',sans-serif;
+  font-size:13px;font-weight:500;
+  letter-spacing:0.08em;text-transform:uppercase;
+  text-decoration:none;border:none;cursor:pointer;
+  transition:background 0.25s,transform 0.2s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-primary:hover{background:var(--green-light);transform:translateY(-1px)}
+.btn-outline{
+  background:transparent;
+  border:1.5px solid var(--green);
+  color:var(--green);
+  padding:13px 28px;border-radius:2px;
+  font-family:'Outfit',sans-serif;
+  font-size:13px;font-weight:500;
+  letter-spacing:0.08em;text-transform:uppercase;
+  text-decoration:none;cursor:pointer;
+  transition:background 0.25s,color 0.25s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-outline:hover{background:var(--green);color:var(--white)}
+
+/* Right panel — green */
+.hero-right{
+  background:var(--green);
+  position:relative;
+  overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  padding:80px 48px;
+}
+.hero-right::before{
+  content:'';position:absolute;
+  top:-60px;right:-60px;
+  width:320px;height:320px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.04);
+}
+.hero-right::after{
+  content:'';position:absolute;
+  bottom:-80px;left:-40px;
+  width:260px;height:260px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.03);
+}
+
+/* ── LEAD FORM ── */
+.lead-form-card{
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:4px;
+  padding:40px 36px;
+  width:100%;max-width:400px;
+  position:relative;z-index:2;
+  backdrop-filter:blur(4px);
+  animation:fadeLeft 0.8s 0.2s ease both;
+}
+
+.form-heading{
+  font-family:'Playfair Display',serif;
+  font-size:26px;font-weight:600;
+  color:var(--white);margin-bottom:6px;
+}
+.form-sub{
+  font-size:13px;color:rgba(255,255,255,0.5);
+  margin-bottom:28px;line-height:1.6;
+}
+
+.fld{margin-bottom:16px}
+.fld label{
+  display:block;font-size:10px;font-weight:500;
+  letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--accent2);margin-bottom:7px;
+}
+.fld input,.fld select{
+  width:100%;
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:2px;
+  color:var(--white);
+  font-family:'Outfit',sans-serif;
+  font-size:14px;font-weight:300;
+  padding:12px 15px;
+  outline:none;
+  transition:border-color 0.25s,background 0.25s;
+  -webkit-appearance:none;
+}
+.fld select{cursor:pointer}
+.fld select option{background:var(--green);color:var(--white)}
+.fld input::placeholder{color:rgba(255,255,255,0.25)}
+.fld input:focus,.fld select:focus{
+  border-color:rgba(255,255,255,0.4);
+  background:rgba(255,255,255,0.1);
+}
+.fld-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.form-submit{
+  width:100%;margin-top:6px;
+  background:var(--white);
+  color:var(--green);
+  border:none;border-radius:2px;
+  font-family:'Outfit',sans-serif;
+  font-size:13px;font-weight:600;
+  letter-spacing:0.1em;text-transform:uppercase;
+  padding:15px;cursor:pointer;
+  transition:background 0.2s,transform 0.15s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.form-submit:hover{background:var(--green-pale);transform:translateY(-1px)}
+
+.form-note{
+  font-size:11px;color:rgba(255,255,255,0.3);
+  text-align:center;margin-top:14px;
+}
+
+/* Success */
+.form-success{display:none;text-align:center;padding:20px 0}
+.success-ring{
+  width:60px;height:60px;border-radius:50%;
+  border:2px solid rgba(255,255,255,0.3);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 20px;font-size:24px;
+}
+.success-h{
+  font-family:'Playfair Display',serif;
+  font-size:22px;color:var(--white);margin-bottom:8px;
+}
+.success-p{font-size:13px;color:rgba(255,255,255,0.5);line-height:1.7}
+
+/* Spinner */
+.spin{
+  display:none;width:18px;height:18px;
+  border:2px solid rgba(27,58,45,0.2);
+  border-top-color:var(--green);
+  border-radius:50%;
+  animation:rotate 0.7s linear infinite;
+}
+@keyframes rotate{to{transform:rotate(360deg)}}
+
+/* ══════════════════════════════════════════
+   MARQUEE STRIP
+══════════════════════════════════════════ */
+.marquee-strip{
+  background:var(--green);
+  padding:14px 0;overflow:hidden;
+  border-top:1px solid rgba(255,255,255,0.06);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.marquee-track{
+  display:flex;gap:0;
+  animation:marquee 22s linear infinite;
+  width:max-content;
+}
+.marquee-item{
+  font-size:11px;font-weight:500;
+  letter-spacing:0.2em;text-transform:uppercase;
+  color:rgba(255,255,255,0.6);
+  padding:0 40px;
+  display:flex;align-items:center;gap:12px;
+  white-space:nowrap;
+}
+.marquee-dot{
+  width:4px;height:4px;border-radius:50%;
+  background:var(--accent2);flex-shrink:0;
+}
+@keyframes marquee{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+
+/* ══════════════════════════════════════════
+   LISTINGS SECTION
+══════════════════════════════════════════ */
+.listings{
+  padding:100px 56px;
+  background:var(--off-white);
+  position:relative;z-index:1;
+}
+
+.section-header{
+  display:flex;align-items:flex-end;
+  justify-content:space-between;
+  margin-bottom:56px;
+}
+.section-eyebrow{
+  font-size:11px;font-weight:500;letter-spacing:0.22em;
+  text-transform:uppercase;color:var(--accent);
+  margin-bottom:12px;
+  display:flex;align-items:center;gap:10px;
+}
+.section-eyebrow::before{
+  content:'';width:20px;height:2px;
+  background:var(--accent);border-radius:1px;
+}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,3.5vw,48px);
+  font-weight:700;color:var(--green);
+  line-height:1.1;
+}
+
+.listings-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+
+.prop-card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:3px;
+  overflow:hidden;
+  transition:transform 0.4s ease,box-shadow 0.4s ease,border-color 0.3s;
+  cursor:pointer;
+}
+.prop-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 60px rgba(27,58,45,0.12);
+  border-color:rgba(27,58,45,0.25);
+}
+
+.prop-img{
+  height:230px;position:relative;overflow:hidden;
+}
+.prop-img-bg{
+  position:absolute;inset:0;
+  transition:transform 0.6s ease;
+}
+.prop-card:hover .prop-img-bg{transform:scale(1.05)}
+
+/* Property images — rich green-toned gradients */
+.pimg-1{
+  background:
+    linear-gradient(160deg,#0f2a1e 0%,#1b4a32 40%,#0d2318 100%);
+}
+.pimg-2{
+  background:
+    linear-gradient(160deg,#0d1f2a 0%,#1b3a4a 40%,#0d1a22 100%);
+}
+.pimg-3{
+  background:
+    linear-gradient(160deg,#1a2a0d 0%,#2e4a1b 40%,#162208 100%);
+}
+
+/* Geometric shapes inside property image cards */
+.pimg-shape{
+  position:absolute;
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:50%;
+}
+.pimg-shape-1{width:160px;height:160px;top:-40px;right:-40px}
+.pimg-shape-2{width:90px;height:90px;bottom:20px;left:20px}
+
+.prop-img-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,0.65) 0%,transparent 55%);
+}
+.prop-badge{
+  position:absolute;top:16px;left:16px;
+  background:var(--green);color:var(--white);
+  font-size:10px;font-weight:500;
+  letter-spacing:0.1em;text-transform:uppercase;
+  padding:5px 12px;border-radius:2px;
+}
+.prop-badge.new{background:var(--accent)}
+.prop-price{
+  position:absolute;bottom:16px;left:16px;
+  font-family:'Playfair Display',serif;
+  font-size:20px;font-weight:600;
+  color:var(--white);
+}
+
+.prop-body{padding:22px 22px 20px}
+.prop-name{
+  font-family:'Playfair Display',serif;
+  font-size:19px;font-weight:600;
+  color:var(--green);margin-bottom:5px;
+}
+.prop-loc{
+  font-size:12px;color:var(--muted);
+  letter-spacing:0.04em;margin-bottom:16px;
+  display:flex;align-items:center;gap:5px;
+}
+.prop-loc::before{
+  content:'';width:6px;height:6px;
+  border-radius:50%;background:var(--accent);
+  flex-shrink:0;
+}
+.prop-specs{
+  display:flex;gap:0;
+  border-top:1px solid var(--border);
+  padding-top:14px;
+}
+.spec-item{
+  flex:1;text-align:center;
+  font-size:11px;color:var(--muted);
+  border-right:1px solid var(--border);
+  padding:0 8px;
+}
+.spec-item:last-child{border-right:none}
+.spec-item strong{
+  display:block;font-size:16px;font-weight:600;
+  color:var(--green);margin-bottom:2px;
+  font-family:'Playfair Display',serif;
+}
+
+/* ══════════════════════════════════════════
+   WHY NOVANEST
+══════════════════════════════════════════ */
+.why{
+  padding:100px 56px;
+  background:var(--green);
+  position:relative;overflow:hidden;
+}
+.why::before{
+  content:'';
+  position:absolute;top:-100px;right:-100px;
+  width:400px;height:400px;border-radius:50%;
+  background:rgba(255,255,255,0.03);
+}
+.why-inner{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:center;
+  position:relative;z-index:1;
+}
+.why-text .section-eyebrow{color:var(--accent2)}
+.why-text .section-eyebrow::before{background:var(--accent2)}
+.why-text .section-title{color:var(--white)}
+.why-text p{
+  font-size:15px;color:rgba(255,255,255,0.55);
+  line-height:1.8;margin-top:20px;max-width:420px;
+}
+.why-features{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:24px;
+}
+.feat-card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:3px;padding:24px 20px;
+  transition:background 0.25s;
+}
+.feat-card:hover{background:rgba(255,255,255,0.08)}
+.feat-icon{
+  width:40px;height:40px;border-radius:2px;
+  background:rgba(92,184,122,0.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;margin-bottom:14px;
+}
+.feat-title{
+  font-family:'Playfair Display',serif;
+  font-size:16px;color:var(--white);
+  margin-bottom:6px;
+}
+.feat-text{font-size:12px;color:rgba(255,255,255,0.4);line-height:1.7}
+
+/* ══════════════════════════════════════════
+   CONTACT / BOOK SECTION
+══════════════════════════════════════════ */
+.contact{
+  padding:100px 56px;
+  background:var(--white);
+}
+.contact-inner{
+  display:grid;grid-template-columns:1fr;
+  gap:48px;align-items:start;
+  max-width:680px;margin:0 auto;
+}
+.contact-info .section-title{margin-bottom:20px}
+.contact-info p{
+  font-size:15px;color:var(--muted);
+  line-height:1.8;margin-bottom:32px;
+}
+.contact-items{display:flex;flex-direction:column;gap:18px}
+.contact-item{
+  display:flex;align-items:center;gap:14px;
+  padding:16px 20px;
+  background:var(--green-pale);
+  border-radius:2px;
+  border-left:3px solid var(--green);
+}
+.ci-icon{
+  width:36px;height:36px;flex-shrink:0;
+  background:var(--green);border-radius:2px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+}
+.ci-label{
+  font-size:10px;font-weight:500;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:3px;
+}
+.ci-value{font-size:14px;color:var(--green);font-weight:500}
+
+/* Contact form */
+.contact-form-card{
+  background:var(--off-white);
+  border:1px solid var(--border);
+  border-radius:3px;padding:40px 36px;
+}
+.contact-form-title{
+  font-family:'Playfair Display',serif;
+  font-size:24px;font-weight:600;
+  color:var(--green);margin-bottom:6px;
+}
+.contact-form-sub{
+  font-size:13px;color:var(--muted);
+  margin-bottom:28px;line-height:1.6;
+}
+
+/* Contact form fields — light theme */
+.cfld{margin-bottom:16px}
+.cfld label{
+  display:block;font-size:10px;font-weight:500;
+  letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:7px;
+}
+.cfld input,.cfld select,.cfld textarea{
+  width:100%;
+  background:var(--white);
+  border:1.5px solid var(--border);
+  border-radius:2px;
+  color:var(--text);
+  font-family:'Outfit',sans-serif;
+  font-size:14px;font-weight:300;
+  padding:12px 15px;
+  outline:none;
+  transition:border-color 0.25s;
+  -webkit-appearance:none;
+}
+.cfld textarea{
+  resize:vertical;min-height:90px;line-height:1.6;
+}
+.cfld input::placeholder,.cfld textarea::placeholder{color:var(--muted)}
+.cfld input:focus,.cfld select:focus,.cfld textarea:focus{
+  border-color:var(--green);
+}
+.cfld-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.contact-submit{
+  width:100%;margin-top:4px;
+  background:var(--green);color:var(--white);
+  border:none;border-radius:2px;
+  font-family:'Outfit',sans-serif;
+  font-size:13px;font-weight:600;
+  letter-spacing:0.1em;text-transform:uppercase;
+  padding:15px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:background 0.2s,transform 0.15s;
+}
+.contact-submit:hover{background:var(--green-light);transform:translateY(-1px)}
+.contact-note{
+  font-size:11px;color:var(--muted);
+  text-align:center;margin-top:12px;
+}
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+footer{
+  background:var(--text);
+  padding:48px 56px 32px;
+}
+.footer-top{
+  display:flex;justify-content:space-between;
+  align-items:flex-start;
+  padding-bottom:32px;
+  border-bottom:1px solid rgba(255,255,255,0.07);
+  gap:40px;flex-wrap:wrap;
+}
+.footer-logo{
+  font-family:'Playfair Display',serif;
+  font-size:20px;color:var(--white);
+}
+.footer-logo span{color:var(--accent2);font-style:italic}
+.footer-desc{
+  font-size:12px;color:rgba(255,255,255,0.3);
+  line-height:1.7;margin-top:10px;max-width:260px;
+}
+.footer-links h4{
+  font-size:10px;font-weight:500;
+  letter-spacing:0.18em;text-transform:uppercase;
+  color:rgba(255,255,255,0.4);margin-bottom:14px;
+}
+.footer-links a{
+  display:block;font-size:13px;color:rgba(255,255,255,0.55);
+  text-decoration:none;margin-bottom:8px;
+  transition:color 0.2s;
+}
+.footer-links a:hover{color:var(--accent2)}
+.footer-bottom{
+  display:flex;justify-content:space-between;
+  align-items:center;padding-top:24px;
+  font-size:11px;color:rgba(255,255,255,0.2);
+  flex-wrap:wrap;gap:10px;
+}
+
+/* ══════════════════════════════════════════
+   CHATBOT
+══════════════════════════════════════════ */
+#nn-toggle{
+  position:fixed;bottom:28px;right:28px;
+  width:56px;height:56px;border-radius:50%;
+  background:var(--green);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  z-index:9999;
+  box-shadow:0 8px 28px rgba(27,58,45,0.4),0 2px 8px rgba(0,0,0,0.2);
+  transition:transform 0.3s cubic-bezier(.34,1.56,.64,1),background 0.2s;
+  animation:chatPulse 3s ease infinite;
+}
+#nn-toggle:hover{background:var(--green-light);transform:scale(1.08);animation:none}
+#nn-toggle .ico-chat{transition:transform 0.3s,opacity 0.25s}
+#nn-toggle .ico-close{position:absolute;transform:rotate(-90deg) scale(0);opacity:0;transition:transform 0.3s,opacity 0.25s}
+#nn-toggle.open .ico-chat{transform:rotate(90deg) scale(0);opacity:0}
+#nn-toggle.open .ico-close{transform:rotate(0) scale(1);opacity:1}
+.nn-dot{
+  position:absolute;top:2px;right:2px;
+  width:14px;height:14px;border-radius:50%;
+  background:#e55;border:2px solid var(--white);
+  animation:dotBlink 1.8s ease infinite;
+}
+#nn-toggle.open .nn-dot{display:none}
+
+@keyframes chatPulse{
+  0%,100%{box-shadow:0 8px 28px rgba(27,58,45,0.4)}
+  50%{box-shadow:0 8px 40px rgba(27,58,45,0.6)}
+}
+@keyframes dotBlink{0%,100%{opacity:1}50%{opacity:0.2}}
+
+#nn-window{
+  position:fixed;bottom:96px;right:28px;
+  width:354px;max-height:540px;
+  border-radius:4px;
+  background:var(--white);
+  border:1px solid var(--border);
+  box-shadow:0 24px 64px rgba(27,58,45,0.18),0 4px 16px rgba(0,0,0,0.06);
+  display:flex;flex-direction:column;
+  z-index:9998;overflow:hidden;
+  transform:translateY(16px) scale(0.97);
+  opacity:0;pointer-events:none;
+  transition:transform 0.35s cubic-bezier(.34,1.2,.64,1),opacity 0.3s ease;
+}
+#nn-window.open{
+  transform:translateY(0) scale(1);
+  opacity:1;pointer-events:all;
+}
+
+.nn-hdr{
+  background:var(--green);
+  padding:16px 18px;
+  display:flex;align-items:center;gap:12px;
+}
+.nn-av{
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,0.15);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;
+  font-size:15px;color:var(--white);flex-shrink:0;
+}
+.nn-name{
+  font-family:'Playfair Display',serif;
+  font-size:15px;color:var(--white);
+}
+.nn-status{
+  font-size:11px;color:rgba(255,255,255,0.5);
+  display:flex;align-items:center;gap:5px;margin-top:1px;
+}
+.nn-sdot{width:6px;height:6px;border-radius:50%;background:#4ade80}
+.nn-brand-tag{
+  margin-left:auto;font-size:9px;font-weight:500;
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:rgba(255,255,255,0.35);
+}
+
+.nn-msgs{
+  flex:1;overflow-y:auto;
+  padding:16px 14px;
+  display:flex;flex-direction:column;gap:10px;
+  scroll-behavior:smooth;
+  background:var(--off-white);
+}
+.nn-msgs::-webkit-scrollbar{width:3px}
+.nn-msgs::-webkit-scrollbar-thumb{background:rgba(27,58,45,0.15);border-radius:2px}
+
+.nn-bbl{
+  max-width:82%;padding:10px 13px;
+  border-radius:3px;font-size:13px;
+  line-height:1.6;animation:bbUp 0.28s ease both;
+}
+@keyframes bbUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.nn-bbl.bot{
+  background:var(--white);
+  color:var(--text);
+  border:1px solid var(--border);
+  align-self:flex-start;
+  border-bottom-left-radius:0;
+  box-shadow:0 2px 8px rgba(27,58,45,0.05);
+}
+.nn-bbl.user{
+  background:var(--green);
+  color:var(--white);
+  align-self:flex-end;
+  border-bottom-right-radius:0;
+}
+
+.nn-qrs{
+  display:flex;flex-wrap:wrap;gap:6px;
+  padding:4px 14px 10px;
+  background:var(--off-white);
+}
+.nn-qr{
+  background:transparent;
+  border:1.5px solid var(--green);
+  color:var(--green);border-radius:2px;
+  font-family:'Outfit',sans-serif;
+  font-size:12px;padding:6px 12px;
+  cursor:pointer;
+  transition:background 0.2s,color 0.2s;
+  white-space:nowrap;
+}
+.nn-qr:hover{background:var(--green);color:var(--white)}
+
+.nn-typing{
+  display:flex;align-items:center;gap:4px;
+  padding:10px 13px;background:var(--white);
+  border:1px solid var(--border);
+  border-radius:3px;border-bottom-left-radius:0;
+  align-self:flex-start;width:fit-content;
+}
+.nn-typing span{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--muted);
+  animation:tyBounce 1.2s ease infinite;
+}
+.nn-typing span:nth-child(2){animation-delay:.2s}
+.nn-typing span:nth-child(3){animation-delay:.4s}
+@keyframes tyBounce{
+  0%,60%,100%{transform:translateY(0)}
+  30%{transform:translateY(-5px);background:var(--green)}
+}
+
+.nn-inp-area{
+  padding:10px 12px 12px;
+  border-top:1px solid var(--border);
+  display:flex;gap:8px;align-items:center;
+  background:var(--white);
+}
+#nn-inp{
+  flex:1;background:var(--off-white);
+  border:1.5px solid var(--border);
+  border-radius:2px;color:var(--text);
+  font-family:'Outfit',sans-serif;font-size:13px;
+  padding:9px 13px;outline:none;
+  transition:border-color 0.25s;
+}
+#nn-inp::placeholder{color:var(--muted)}
+#nn-inp:focus{border-color:var(--green)}
+#nn-snd{
+  width:36px;height:36px;border-radius:2px;
+  background:var(--green);border:none;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;flex-shrink:0;
+  transition:background 0.2s;
+}
+#nn-snd:hover{background:var(--green-light)}
+.nn-foot-note{
+  text-align:center;font-size:10px;
+  color:rgba(107,138,120,0.5);
+  padding:6px 0 10px;background:var(--off-white);
+}
+
+/* ══════════════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════════════ */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:none}
+}
+@keyframes fadeLeft{
+  from{opacity:0;transform:translateX(24px)}
+  to{opacity:1;transform:none}
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{padding:60px 40px}
+  .lead-form-card{max-width:100%}
+  .why-inner{grid-template-columns:1fr;gap:48px}
+  .contact-inner{grid-template-columns:1fr;gap:48px}
+  .listings-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  .hero-left,.listings,.why,.contact{padding-left:20px;padding-right:20px}
+  .listings-grid{grid-template-columns:1fr}
+  footer{padding:40px 20px 24px}
+  #nn-window{width:calc(100vw - 24px);right:12px;bottom:86px}
+  #nn-toggle{bottom:20px;right:16px}
+  .hero-stats{gap:24px}
+  .section-header{flex-direction:column;align-items:flex-start;gap:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════ NAV ════════════════ -->
+<nav id="main-nav">
+  <div class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 18 18" fill="none">
+        <path d="M9 2L2 8v8h5v-5h4v5h5V8L9 2z" fill="white" opacity="0.9"/>
+      </svg>
+    </div>
+    Nova<span>Nest</span> Realty
+  </div>
+  <div class="nav-links">
+    <a href="#listings">Properties</a>
+    <a href="#why">About</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact" class="nav-cta">Book Consultation</a>
+  </div>
+</nav>
+
+<!-- ════════════════ HERO ════════════════ -->
+<section class="hero">
+  <!-- Left -->
+  <div class="hero-left">
+    <div class="hero-tag">Luxury Real Estate · Abuja, Nigeria</div>
+    <h1>Prime Properties<em>In Abuja</em></h1>
+    <p class="hero-desc">
+      NovaNest curates the finest residential addresses across Maitama, Asokoro, Wuse II and beyond. 
+      Where intelligent investment meets extraordinary living.
+    </p>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-val">320<sup>+</sup></div>
+        <div class="stat-lbl">Deals Closed</div>
+      </div>
+      <div>
+        <div class="stat-val">₦180B</div>
+        <div class="stat-lbl">Portfolio Value</div>
+      </div>
+      <div>
+        <div class="stat-val">12<sup>yr</sup></div>
+        <div class="stat-lbl">In Market</div>
+      </div>
+    </div>
+    <div class="hero-ctas">
+      <a href="#listings" class="btn-primary">View Properties →</a>
+      <a href="#contact" class="btn-outline">Free Consultation</a>
+    </div>
+  </div>
+
+  <!-- Right — Lead Form -->
+  <div class="hero-right">
+    <div class="lead-form-card">
+      <div id="hero-form-content">
+        <div class="form-heading">Find Your Property</div>
+        <p class="form-sub">Tell us what you're looking for — we'll match you with the perfect listing.</p>
+        <form id="hero-lead-form">
+          <div class="fld-row">
+            <div class="fld">
+              <label>First Name</label>
+              <input type="text" id="h-fname" placeholder="Chidi" required/>
+            </div>
+            <div class="fld">
+              <label>Last Name</label>
+              <input type="text" id="h-lname" placeholder="Okafor" required/>
+            </div>
+          </div>
+          <div class="fld">
+            <label>Email Address</label>
+            <input type="email" id="h-email" placeholder="you@example.com" required/>
+          </div>
+          <div class="fld">
+            <label>Phone Number</label>
+            <input type="tel" id="h-phone" placeholder="+234 800 000 0000" required/>
+          </div>
+          <div class="fld-row">
+            <div class="fld">
+              <label>I Want To</label>
+              <select id="h-intent">
+                <option value="buy">Buy</option>
+                <option value="rent">Rent</option>
+                <option value="invest">Invest</option>
+                <option value="sell">Sell</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label>Budget</label>
+              <select id="h-budget">
+                <option value="50m-100m">₦50M – ₦100M</option>
+                <option value="100m-250m">₦100M – ₦250M</option>
+                <option value="250m-500m">₦250M – ₦500M</option>
+                <option value="500m+">₦500M+</option>
+              </select>
+            </div>
+          </div>
+          <div class="fld">
+            <label>Preferred Location</label>
+            <select id="h-location">
+              <option value="maitama">Maitama</option>
+              <option value="asokoro">Asokoro</option>
+              <option value="wuse2">Wuse II</option>
+              <option value="guzape">Guzape</option>
+              <option value="katampe">Katampe</option>
+              <option value="any">Open to All</option>
+            </select>
+          </div>
+          <button type="submit" class="form-submit" id="hero-submit-btn">
+            <div class="spin" id="hero-spin"></div>
+            <span id="hero-btn-label">Request Consultation →</span>
+          </button>
+          <p class="form-note">🔒 Your details are private. No spam.</p>
+        </form>
+      </div>
+      <div class="form-success" id="hero-success">
+        <div class="success-ring">✦</div>
+        <div class="success-h">You're all set!</div>
+        <p class="success-p">A NovaNest consultant will contact you within 2 hours with tailored property matches.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ MARQUEE ════════════════ -->
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-track" id="marquee-track">
+    <span class="marquee-item"><span class="marquee-dot"></span>Maitama Luxury Villas</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Asokoro Garden Estates</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Wuse II Penthouses</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Guzape Residences</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Katampe Extensions</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Off-Market Listings</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Investment Properties</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Premium Rentals</span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item"><span class="marquee-dot"></span>Maitama Luxury Villas</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Asokoro Garden Estates</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Wuse II Penthouses</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Guzape Residences</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Katampe Extensions</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Off-Market Listings</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Investment Properties</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Premium Rentals</span>
+  </div>
+</div>
+
+<!-- ════════════════ LISTINGS ════════════════ -->
+<section class="listings" id="listings">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Featured Properties</div>
+      <div class="section-title">Handpicked Listings</div>
+    </div>
+    <a href="#contact" class="btn-outline" style="white-space:nowrap">View All →</a>
+  </div>
+  <div class="listings-grid">
+    <div class="prop-card">
+      <div class="prop-img">
+        <div class="prop-img-bg" style="background-image: url(wusehouse.jpg); background-size: cover; background-position: center;" >
+          <div class="pimg-shape pimg-shape-1"></div>
+          <div class="pimg-shape pimg-shape-2"></div>
+        </div>
+        <div class="prop-img-overlay"></div>
+        <div class="prop-badge">For Sale</div>
+        <div class="prop-price">₦285,000,000</div>
+      </div>
+      <div class="prop-body">
+        <div class="prop-name">The Crescent Manor</div>
+        <div class="prop-loc">Maitama, Abuja</div>
+        <div class="prop-specs">
+          <div class="spec-item"><strong>5</strong>Beds</div>
+          <div class="spec-item"><strong>6</strong>Baths</div>
+          <div class="spec-item"><strong>680</strong>sqm</div>
+        </div>
+      </div>
+    </div>
+    <div class="prop-card">
+      <div class="prop-img">
+        <div class="prop-img-bg" style="background-image: url(maitama.jpg); background-size: cover; background-position: center;" >
+          <div class="pimg-shape pimg-shape-1"></div>
+          <div class="pimg-shape pimg-shape-2"></div>
+        </div>
+        <div class="prop-img-overlay"></div>
+        <div class="prop-badge new">New Listing</div>
+        <div class="prop-price">₦160,000,000</div>
+      </div>
+      <div class="prop-body">
+        <div class="prop-name">Skyline Penthouse 12A</div>
+        <div class="prop-loc">Wuse II, Abuja</div>
+        <div class="prop-specs">
+          <div class="spec-item"><strong>3</strong>Beds</div>
+          <div class="spec-item"><strong>4</strong>Baths</div>
+          <div class="spec-item"><strong>310</strong>sqm</div>
+        </div>
+      </div>
+    </div>
+    <div class="prop-card">
+      <div class="prop-img">
+        <div class="prop-img-bg" style="background-image: url(home.jpg); background-size: cover; background-position: center;" >
+          <div class="pimg-shape pimg-shape-1"></div>
+          <div class="pimg-shape pimg-shape-2"></div>
+        </div>
+        <div class="prop-img-overlay"></div>
+        <div class="prop-badge">For Rent</div>
+        <div class="prop-price">₦12,000,000/yr</div>
+      </div>
+      <div class="prop-body">
+        <div class="prop-name">Asokoro Garden Villa</div>
+        <div class="prop-loc">Asokoro, Abuja</div>
+        <div class="prop-specs">
+          <div class="spec-item"><strong>4</strong>Beds</div>
+          <div class="spec-item"><strong>5</strong>Baths</div>
+          <div class="spec-item"><strong>490</strong>sqm</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ WHY ════════════════ -->
+<section class="why" id="why">
+  <div class="why-inner">
+    <div class="why-text">
+      <div class="section-eyebrow">Why NovaNest</div>
+      <div class="section-title" style="color:var(--white)">We Don't Just<br><em style="font-style:italic;color:var(--accent2)">List Properties</em></div>
+      <p>From your first enquiry to the day you get your keys, our team handles every detail — 
+        financing guidance, legal documentation, property inspections, and post-sale support. 
+        NovaNest is your partner, not just your agent.</p>
+    </div>
+    <div class="why-features">
+      <div class="feat-card">
+        <div class="feat-icon">🏆</div>
+        <div class="feat-title">12 Years of Excellence</div>
+        <div class="feat-text">Over a decade serving Abuja's premium property market with consistent results.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🔍</div>
+        <div class="feat-title">Curated Listings</div>
+        <div class="feat-text">Every property is personally vetted before it reaches our clients.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📊</div>
+        <div class="feat-title">Market Intelligence</div>
+        <div class="feat-text">Data-driven insights to help you buy, sell or invest at the right time.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🤝</div>
+        <div class="feat-title">End-to-End Support</div>
+        <div class="feat-text">Legal, financial, and relocation support under one roof.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ CONTACT ════════════════ -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <div class="section-eyebrow">Get In Touch</div>
+      <div class="section-title">Book a Free<br><em style="font-style:italic;color:var(--accent)">Consultation</em></div>
+      <p>Whether you're buying, renting, or investing — our consultants are ready to match you with the right property. No pressure. Just expert guidance.</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="ci-icon">📞</div>
+          <div>
+            <div class="ci-label">Phone</div>
+            <div class="ci-value">+234 912 000 0000</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">✉️</div>
+          <div>
+            <div class="ci-label">Email</div>
+            <div class="ci-value">hello@novanest.ng</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">📍</div>
+          <div>
+            <div class="ci-label">Office</div>
+            <div class="ci-value">Plot 42, Aminu Kano Crescent, Wuse II, Abuja</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════ FOOTER ════════════════ -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">Nova<span>Nest</span> Realty</div>
+      <p class="footer-desc">Abuja's trusted luxury property consultancy. Connecting discerning buyers and investors with exceptional homes since 2013.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Properties</h4>
+      <a href="#listings">Buy</a>
+      <a href="#listings">Rent</a>
+      <a href="#listings">Invest</a>
+      <a href="#listings">Off-Market</a>
+    </div>
+    <div class="footer-links">
+      <h4>Company</h4>
+      <a href="#why">About Us</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact">Book Consultation</a>
+    </div>
+    <div class="footer-links">
+      <h4>Contact</h4>
+      <a href="tel:+2349120000000">+234 912 000 0000</a>
+      <a href="mailto:hello@novanest.ng">hello@novanest.ng</a>
+      <a href="#">Wuse II, Abuja</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 NovaNest Realty Ltd · RC 1234567 · Abuja, Nigeria</span>
+    <span>Privacy Policy · Terms of Use</span>
+  </div>
+</footer>
+<!-- ════════════════ CHATBOT ════════════════ -->
+<button id="nn-toggle" aria-label="Chat with Amara">
+  <div class="nn-dot"></div>
+  <svg class="ico-chat" width="22" height="22" fill="none" viewBox="0 0 24 24">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+      stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </svg>
+  <svg class="ico-close" width="20" height="20" fill="none" viewBox="0 0 24 24">
+    <path d="M18 6L6 18M6 6l12 12" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>
+</button>
+
+<div id="nn-window" role="dialog" aria-label="Chat with Amara">
+  <div class="nn-hdr">
+    <div class="nn-av">A</div>
+    <div>
+      <div class="nn-name">Amara</div>
+      <div class="nn-status"><span class="nn-sdot"></span>Online · Property Consultant</div>
+    </div>
+    <div class="nn-brand-tag">NovaNest</div>
+  </div>
+  <div class="nn-msgs" id="nn-msgs"></div>
+  <div class="nn-qrs" id="nn-qrs"></div>
+  <div class="nn-inp-area">
+    <input id="nn-inp" type="text" placeholder="Type a message..." autocomplete="off"/>
+    <button id="nn-snd" aria-label="Send">
+      <svg width="14" height="14" fill="none" viewBox="0 0 24 24">
+        <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"
+          stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+  <div class="nn-foot-note">Powered by NovaNest AI</div>
+</div>
+
+
+<script>
+(function(){
+
+  // ╔══════════════════════════════════════╗
+  //   🔧 CONFIG — REPLACE THESE URLS
+  // ╚══════════════════════════════════════╝
+  const LEAD_WEBHOOK  = "https://6h2o8omc.rcld.app/webhook/novanest-lead";
+  const ERROR_WEBHOOK = "https://your-n8n.com/webhook/novanest-error";
+
+  // ── Utility: fire GET webhook ──
+  function fireWebhook(url, data){
+    try{
+      const p = new URLSearchParams(data);
+      fetch(`${url}?${p.toString()}`, { method: "GET" });
+    } catch(e){
+      fireError("Webhook failed: " + url, e.message);
+    }
+  }
+
+  function fireError(ctx, msg){
+    try{
+      const p = new URLSearchParams({
+        errorContext: ctx,
+        errorMessage: msg,
+        errorSource:  "website",
+        pageUrl:      location.href,
+        timestamp:    new Date().toISOString()
+      });
+      fetch(`${ERROR_WEBHOOK}?${p.toString()}`, { method: "GET" });
+    } catch(_){}
+  }
+
+  // Global JS error capture
+  window.addEventListener("error", e => fireError(`JS: ${e.message}`, `${e.filename}:${e.lineno}`));
+  window.addEventListener("unhandledrejection", e => fireError("Promise rejection", String(e.reason)));
+
+  // ── Nav scroll shadow ──
+  window.addEventListener("scroll", () => {
+    document.getElementById("main-nav").classList.toggle("scrolled", window.scrollY > 20);
+  });
+
+  // ════════════════════════════════════════
+  //  HERO LEAD FORM → n8n
+  // ════════════════════════════════════════
+  document.getElementById("hero-lead-form").addEventListener("submit", async function(e){
+    e.preventDefault();
+    const btn  = document.getElementById("hero-submit-btn");
+    const spin = document.getElementById("hero-spin");
+    const lbl  = document.getElementById("hero-btn-label");
+    spin.style.display = "block";
+    lbl.style.display  = "none";
+    btn.disabled = true;
+
+    fireWebhook(LEAD_WEBHOOK, {
+      firstName: document.getElementById("h-fname").value,
+      lastName:  document.getElementById("h-lname").value,
+      email:     document.getElementById("h-email").value,
+      phone:     document.getElementById("h-phone").value,
+      intent:    document.getElementById("h-intent").value,
+      budget:    document.getElementById("h-budget").value,
+      location:  document.getElementById("h-location").value,
+      beds:      "any",
+      timeline:  "asap",
+      notes:     "",
+      source:    "hero-form",
+      timestamp: new Date().toISOString()
+    });
+
+    setTimeout(() => {
+      document.getElementById("hero-form-content").style.display = "none";
+      document.getElementById("hero-success").style.display = "block";
+    }, 900);
+  });
+
+  // ════════════════════════════════════════
+  //  CHATBOT → n8n
+  // ════════════════════════════════════════
+  const toggle = document.getElementById("nn-toggle");
+  const win    = document.getElementById("nn-window");
+  const msgs   = document.getElementById("nn-msgs");
+  const qrs    = document.getElementById("nn-qrs");
+  const inp    = document.getElementById("nn-inp");
+  const snd    = document.getElementById("nn-snd");
+
+  const state = { step: 0, lead: { source: "chatbot" } };
+
+  const flow = [
+    {
+      bot: "Good day! 👋 I'm Amara, your NovaNest property consultant.\n\nHow can I help you today?",
+      qr:  ["Buy a property", "Rent a property", "Invest", "Sell my property"],
+      field: "intent",
+      map: { "Buy a property": "buy", "Rent a property": "rent", "Invest": "invest", "Sell my property": "sell" }
+    },
+    {
+      bot: (s) => `Great! We have excellent ${s.lead.intent === "rent" ? "rental " : ""}properties across Abuja.\n\nWhich area interests you?`,
+      qr:  ["Maitama", "Asokoro", "Wuse II", "Guzape", "Katampe", "Open to all"],
+      field: "location"
+    },
+    {
+      bot: "What is your budget range?",
+      qr:  ["₦50M – ₦100M", "₦100M – ₦250M", "₦250M – ₦500M", "₦500M+"],
+      field: "budget",
+      map: { "₦50M – ₦100M": "50m-100m", "₦100M – ₦250M": "100m-250m", "₦250M – ₦500M": "250m-500m", "₦500M+": "500m+" }
+    },
+    {
+      bot: "May I have your **full name**?",
+      qr: [],
+      field: "fullName"
+    },
+    {
+      bot: (s) => `Nice to meet you, ${s.lead.fullName}! 😊\n\nWhat's your **email address**?`,
+      qr: [],
+      field: "email"
+    },
+    {
+      bot: "And your **phone number**?",
+      qr: [],
+      field: "phone"
+    },
+    {
+      bot: (s) => `Thank you, ${s.lead.fullName.split(" ")[0]}! ✦\n\n📍 ${s.lead.location} · 💰 ${s.lead.budget} · 🏠 ${s.lead.intent}\n\nA consultant will call you at **${s.lead.phone}** within 2 hours with matching listings.`,
+      qr: ["View listings", "Call us now", "Thank you!"],
+      field: null,
+      final: true
+    }
+  ];
+
+  const endReplies = {
+    "View listings": "Scroll up to see our featured listings — or ask your consultant about off-market properties! 🏡",
+    "Call us now":   "Call us directly: **+234 912 000 0000** · Mon–Sat, 9am–6pm WAT. 📞",
+    "Thank you!":    "You're most welcome! We look forward to finding your perfect property. ✦"
+  };
+
+  // ── Toggle open/close ──
+  toggle.addEventListener("click", () => {
+    const open = toggle.classList.toggle("open");
+    win.classList.toggle("open", open);
+    if(open && state.step === 0) setTimeout(advance, 400);
+    if(open) inp.focus();
+  });
+
+  // ── Add message bubble ──
+  function addBubble(txt, type){
+    return new Promise(r => {
+      const el = document.createElement("div");
+      el.className = `nn-bbl ${type}`;
+      el.innerHTML = txt
+        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\n/g, "<br>");
+      msgs.appendChild(el);
+      msgs.scrollTop = msgs.scrollHeight;
+      setTimeout(r, 50);
+    });
+  }
+
+  // ── Typing indicator ──
+  function showTyping(ms = 900){
+    return new Promise(r => {
+      const el = document.createElement("div");
+      el.className = "nn-typing";
+      el.innerHTML = "<span></span><span></span><span></span>";
+      msgs.appendChild(el);
+      msgs.scrollTop = msgs.scrollHeight;
+      setTimeout(() => { el.remove(); r(); }, ms);
+    });
+  }
+
+  // ── Quick reply buttons ──
+  function renderQR(replies){
+    qrs.innerHTML = "";
+    replies.forEach(lbl => {
+      const b = document.createElement("button");
+      b.className = "nn-qr";
+      b.textContent = lbl;
+      b.addEventListener("click", () => handleInput(lbl, true));
+      qrs.appendChild(b);
+    });
+  }
+
+  // ── Advance conversation ──
+  async function advance(userTxt = null){
+    // Save answer to the field of the step that asked it
+    if(userTxt && state.step > 0){
+      const prev = flow[state.step - 1];
+      if(prev && prev.field){
+        state.lead[prev.field] = prev.map ? (prev.map[userTxt] || userTxt) : userTxt;
+      }
+    }
+
+    const node = flow[state.step];
+    if(!node) return;
+    state.step++;
+
+    qrs.innerHTML = "";
+    await showTyping(850);
+
+    const txt = typeof node.bot === "function" ? node.bot(state) : node.bot;
+    await addBubble(txt, "bot");
+
+    if(node.qr && node.qr.length) renderQR(node.qr);
+
+    if(node.final){
+      fireWebhook(LEAD_WEBHOOK, {
+        fullName:  state.lead.fullName  || "",
+        email:     state.lead.email     || "",
+        phone:     state.lead.phone     || "",
+        intent:    state.lead.intent    || "",
+        budget:    state.lead.budget    || "",
+        location:  state.lead.location  || "",
+        beds:      "any",
+        notes:     "via chatbot",
+        source:    "chatbot",
+        timestamp: new Date().toISOString()
+      });
+    }
+  }
+
+  // ── Handle user input ──
+  async function handleInput(txt, fromQR = false){
+    if(!txt.trim()) return;
+    qrs.innerHTML = "";
+    inp.value = "";
+    await addBubble(txt, "user");
+
+    const cur = flow[state.step - 1];
+
+    // Post-final replies
+    if(cur && cur.final){
+      const rep = endReplies[txt];
+      if(rep){ await showTyping(700); await addBubble(rep, "bot"); }
+      return;
+    }
+
+    // Email validation
+    if(cur && cur.field === "email" && !fromQR){
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(txt)){
+        await showTyping(600);
+        await addBubble("That doesn't look like a valid email. Please try again.", "bot");
+        return;
+      }
+    }
+
+    // Phone validation
+    if(cur && cur.field === "phone" && !fromQR){
+      if(txt.replace(/\s/g, "").length < 8){
+        await showTyping(600);
+        await addBubble("Please enter a valid phone number.", "bot");
+        return;
+      }
+    }
+
+    advance(txt);
+  }
+
+  snd.addEventListener("click", () => handleInput(inp.value));
+  inp.addEventListener("keydown", e => { if(e.key === "Enter") handleInput(inp.value); });
+
+})();
+</script>
+
+</body>
+</html>
